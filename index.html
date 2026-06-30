@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mental Mantou Woodshop - 木工课程介绍</title>
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #333333; /* 网页外部背景色 */
+            display: flex;
+            justify-content: center;
+        }
+
+        /* H5容器，适配手机屏幕 */
+        .h5-container {
+            width: 100%;
+            max-width: 500px; 
+            min-height: 100vh;
+            background-color: #000000;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .accordion-item {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* 标题点击区域 */
+        .accordion-header {
+            cursor: pointer;
+            user-select: none;
+            width: 100%;
+        }
+        
+        /* 全局图片样式：撑满宽度，高度自动 */
+        .header-img, .content-img {
+            width: 100%;
+            height: auto;
+            display: block; /* 消除图片底部缝隙 */
+        }
+
+        /* 展开收起动画的核心：利用 CSS Grid */
+        .accordion-content-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s ease-out;
+        }
+
+        /* 当被点击后激活的状态 */
+        .accordion-item.active .accordion-content-wrapper {
+            grid-template-rows: 1fr;
+        }
+
+        .accordion-content {
+            overflow: hidden;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="h5-container">
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <img src="title1.png" alt="标题1" class="header-img">
+            </div>
+            <div class="accordion-content-wrapper">
+                <div class="accordion-content">
+                    <img src="content1.png" alt="内容1" class="content-img">
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <img src="title2.png" alt="标题2" class="header-img">
+            </div>
+            <div class="accordion-content-wrapper">
+                <div class="accordion-content">
+                    <img src="content2.png" alt="内容2" class="content-img">
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <img src="title3.png" alt="标题3" class="header-img">
+            </div>
+            <div class="accordion-content-wrapper">
+                <div class="accordion-content">
+                    <img src="content3.png" alt="内容3" class="content-img">
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <img src="title4.png" alt="标题4" class="header-img">
+            </div>
+            <div class="accordion-content-wrapper">
+                <div class="accordion-content">
+                    <img src="content4.png" alt="内容4" class="content-img">
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <img src="title5.png" alt="标题5" class="header-img">
+            </div>
+            <div class="accordion-content-wrapper">
+                <div class="accordion-content">
+                    <img src="content5.png" alt="内容5" class="content-img">
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <img src="title6.png" alt="标题6" class="header-img">
+            </div>
+            <div class="accordion-content-wrapper">
+                <div class="accordion-content">
+                    <img src="content6.png" alt="内容6" class="content-img">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const headers = document.querySelectorAll('.accordion-header');
+
+        headers.forEach(header => {
+            header.addEventListener('click', () => {
+                const currentItem = header.parentElement;
+                const isActive = currentItem.classList.contains('active');
+
+                // 自动收起其他已展开的项
+                document.querySelectorAll('.accordion-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                // 如果当前未展开，则展开它
+                if (!isActive) {
+                    currentItem.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
